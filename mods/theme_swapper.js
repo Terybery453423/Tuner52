@@ -57,115 +57,167 @@
       #r52_mods_btn.sel, #r52_fixes_btn.sel { color: #fff !important; background-color: #7c3aed !important; box-shadow: 0 0 15px rgba(124, 58, 237, 0.8) !important; }
       ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #12091c; } ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 4px; }
     `,
-"Acid Metro": `
-  /* --- HUB CUSTOM UI (Floating Cards) --- */
-  #r52_modal_content > div, .r52-card {
-    background: #ccff00 !important;
-    color: #000000 !important;
-    border: 4px solid #000000 !important;
-    border-radius: 0px !important;
-    padding: 10px !important;
-    margin: 8px 0 !important;
-    transform: rotate(-1deg) !important; /* Keep rotation ONLY on our custom cards */
-    box-shadow: 6px 6px 0px #ff00ff !important;
-  }
-  
-  #r52_modal_content > div:nth-child(3n+2) {
-    background: #ff00ff !important;
-    transform: rotate(0.8deg) !important;
-    box-shadow: -6px 6px 0px #ccff00 !important;
-  }
-  #r52_modal_content > div:nth-child(3n) {
-    background: #ffff00 !important;
-    transform: rotate(-0.5deg) !important;
-    box-shadow: 6px -6px 0px #ff00ff !important;
-  }
+    "Acid Metro": `
+      /* Font + palette variables: kills Barlow / Barlow Condensed / Chakra Petch */
+      :root {
+        --ui: "Arial Black", Impact, sans-serif !important;
+        --head: "Arial Black", Impact, sans-serif !important;
+        --disp: "Arial Black", Impact, sans-serif !important;
+      }
+      .optbox, #r52_modal_content, #r52_mods_ui {
+        --ink: #000000 !important;
+        --card2: #ccff00 !important;
+        --card3: #ffff00 !important;
+        --line: #000000 !important;
+        --red: #000000 !important;
+        --redL: #000000 !important;
+        --redD: #000000 !important;
+        --redH: #000000 !important;
+      }
 
-  #r52_modal_content > div * {
-    color: #000000 !important;
-  }
+      /* Global brutalism inside the menus (dust particles excluded) */
+      :is(.optbox, #r52_modal_content, #r52_mods_ui),
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) *:not(.r52-particle) {
+        font-family: "Arial Black", Impact, sans-serif !important;
+        font-weight: 900 !important;
+        border-radius: 0px !important;
+        text-shadow: none !important;
+        text-align: left !important;
+        text-transform: uppercase !important;
+        letter-spacing: -0.02em !important;
+      }
 
-  /* --- NATIVE GAME SETTINGS UI --- */
-  /* Keep it flat and brutal, but DON'T rotate or add shadows so we don't break the layout */
-  .optbox, .oBody, #opts, .sRow {
-    background: #000000 !important;
-    border-radius: 0px !important;
-    box-shadow: none !important;
-    transform: none !important; /* Fix for the exit button getting pushed off */
-  }
+      /* Main modal */
+      .optbox, #r52_modal_content {
+        background: #000000 !important;
+        color: #ffffff !important;
+        border: 4px solid #000000 !important;
+        outline: 4px solid #ccff00 !important;
+        box-shadow: 10px 10px 0 #ff00ff !important;
+      }
 
-  .sRow {
-    border-bottom: 4px solid #ccff00 !important;
-  }
+      /* Header: solid, padded, Back/Exit always visible. Never rotated. */
+      .optbox .oHead {
+        background: #ccff00 !important;
+        color: #000000 !important;
+        border: 0 !important;
+        border-bottom: 4px solid #000000 !important;
+        padding: 14px 16px !important;
+        min-height: 56px !important;
+        font-size: clamp(22px, 5vw, 36px) !important;
+        line-height: 0.9 !important;
+        flex-shrink: 0 !important;
+        position: relative !important;
+        z-index: 5 !important;
+        transform: none !important;
+      }
+      .optbox .oHead :is(h1, h2, h3, div, span, b) { color: #000000 !important; }
+      .optbox .oBody { background: #000000 !important; color: #ffffff !important; }
+      .optbox #oList { background: #000000 !important; gap: 0 !important; }
 
-  .sRow b, .sRow span, .sTxt {
-    color: #ffffff !important;
-    font-family: "Arial Black", Impact, sans-serif !important;
-    text-transform: uppercase !important;
-  }
+      /* Native settings rows: straight, flat tiles */
+      .optbox .sRow {
+        background: #ccff00 !important;
+        color: #000000 !important;
+        border: 4px solid #000000 !important;
+        box-shadow: 6px 6px 0 #000000 !important;
+        padding: 8px 12px !important;
+        margin: 0 8px 12px 0 !important;
+        transform: none !important;
+      }
+      .optbox #oList .sRow:nth-child(3n+2) { background: #ff00ff !important; }
+      .optbox #oList .sRow:nth-child(3n)   { background: #ffff00 !important; }
+      .optbox .sRow * { color: #000000 !important; }
 
-  /* --- HEADERS (Keep Exit Button Safe) --- */
-  .oHead {
-    background: #ff00ff !important;
-    border-bottom: 4px solid #000000 !important;
-    padding: 10px !important; /* Ensure space around header */
-  }
-  
-  .oHead h2, .oHead .oCrumb {
-    color: #000000 !important;
-    font-family: "Arial Black", Impact, sans-serif !important;
-    text-transform: uppercase !important;
-  }
+      /* Hub cards: tiles, slightly broken (rotation ONLY here, never on native rows) */
+      #r52_modal_content > * {
+        background: #ccff00 !important;
+        color: #000000 !important;
+        border: 4px solid #000000 !important;
+        box-shadow: 6px 6px 0 #000000 !important;
+        padding: 2px !important;
+        margin: 8px 0 !important;
+        transform: rotate(-0.6deg) !important;
+      }
+      #r52_modal_content > *:nth-child(3n+2) { background: #ff00ff !important; transform: rotate(0.5deg) !important; }
+      #r52_modal_content > *:nth-child(3n)   { background: #ffff00 !important; transform: rotate(-0.3deg) !important; }
+      #r52_modal_content > * * { color: #000000 !important; }
+      #r52_mods_ui, #r52_mods_ui * { transform: none !important; }
+      #r52_mods_ui .sRow, #r52_mods_ui > * { border: 4px solid #000000 !important; }
 
-  /* --- BUTTONS (Fix the invisible text) --- */
-  button, .btn, .mi {
-    background: #000000 !important;
-    color: #ffffff !important;
-    border: 4px solid #ccff00 !important;
-    border-radius: 0px !important;
-    font-family: "Arial Black", Impact, sans-serif !important;
-    text-transform: uppercase !important;
-    padding: 10px 15px !important;
-    cursor: pointer !important;
-    box-shadow: none !important;
-    transform: none !important;
-  }
+      /* Inputs */
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) :is(input, select, textarea) {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 4px solid #000000 !important;
+        accent-color: #000000 !important;
+      }
 
-  /* Force ALL text inside a button to be white so it doesn't hide */
-  button *, .btn *, .mi * {
-    color: #ffffff !important;
-  }
+      /* Buttons: black slabs, white text (children forced white) */
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) :is(button, .btn, .mi, [role="button"]) {
+        background: #000000 !important;
+        color: #ffffff !important;
+        border: 4px solid #000000 !important;
+        box-shadow: 4px 4px 0 #ffffff !important;
+        padding: 10px 18px !important;
+        min-height: 44px !important;
+        font-size: 16px !important;
+        filter: none !important;
+        transition: none !important;
+        cursor: pointer !important;
+      }
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) :is(button, .btn, .mi, [role="button"]) * {
+        color: #ffffff !important;
+        background: transparent !important;
+      }
+      /* Hover: invert */
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) :is(button, .btn, .mi, [role="button"]):hover {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 4px solid #000000 !important;
+      }
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) :is(button, .btn, .mi, [role="button"]):hover * {
+        color: #000000 !important;
+      }
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) :is(button, .btn, .mi):active {
+        transform: translate(2px, 2px) !important;
+        box-shadow: 2px 2px 0 #ffffff !important;
+      }
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) :is(button, .btn, .mi):disabled { opacity: 0.4 !important; }
 
-  button:hover, .btn:hover, .mi:hover {
-    background: #ccff00 !important;
-    color: #000000 !important;
-  }
-  button:hover *, .btn:hover *, .mi:hover * {
-    color: #000000 !important;
-  }
+      /* Back/Exit on the green header: black slab, stays visible */
+      .optbox .oHead :is(button, .btn, .mi) {
+        background: #000000 !important;
+        color: #ffffff !important;
+        box-shadow: 4px 4px 0 #ff00ff !important;
+      }
+      .optbox .oHead :is(button, .btn, .mi) * { color: #ffffff !important; }
+      .optbox .oHead :is(button, .btn, .mi):hover { background: #ffffff !important; }
+      .optbox .oHead :is(button, .btn, .mi):hover * { color: #000000 !important; }
 
-  /* Fix the back button specifically */
-  #oBack {
-    background: #000000 !important;
-    color: #ffffff !important;
-    border: 2px solid #ffffff !important;
-  }
-
-  /* --- INPUTS --- */
-  input[type="text"], input[type="range"], select {
-    background: #ffffff !important;
-    color: #000000 !important;
-    border: 4px solid #000000 !important;
-    border-radius: 0px !important;
-    font-family: monospace !important;
-    font-weight: bold !important;
-  }
-
-  /* --- SCROLLBARS --- */
-  ::-webkit-scrollbar { width: 16px; }
-  ::-webkit-scrollbar-track { background: #000; border-left: 4px solid #ccff00; }
-  ::-webkit-scrollbar-thumb { background: #ff00ff; border: 4px solid #000; }
-      `
+      /* Brutalist scrollbars */
+      :is(.optbox, #r52_modal_content, #r52_mods_ui),
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) * {
+        scrollbar-width: auto !important;
+        scrollbar-color: #ff00ff #000000 !important;
+      }
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) ::-webkit-scrollbar {
+        width: 20px !important;
+        height: 20px !important;
+        background: #000000 !important;
+      }
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) ::-webkit-scrollbar-track {
+        background: #000000 !important;
+        border-left: 4px solid #ccff00 !important;
+      }
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) ::-webkit-scrollbar-thumb {
+        background: #ff00ff !important;
+        border: 4px solid #000000 !important;
+        border-radius: 0 !important;
+      }
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) ::-webkit-scrollbar-thumb:hover { background: #ffff00 !important; }
+      :is(.optbox, #r52_modal_content, #r52_mods_ui) ::-webkit-scrollbar-corner { background: #000000 !important; }
+    `
   };
 
   if (THEMES[selectedTheme]) {
