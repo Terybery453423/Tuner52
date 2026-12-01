@@ -105,7 +105,7 @@
   "name": "UI Themes",
   "desc": "Change the game's interface style. Includes Synthwave, OLED, Crimson, and Amethyst.",
   "author": "Terybery453423",
-  "options": ["None", "Synthwave", "OLED", "Crimson", "Amethyst"],
+  "options": ["None", "Synthwave", "OLED", "Crimson", "Amethyst", "Acid Metro"],
   "url": "https://raw.githubusercontent.com/Terybery453423/Tuner52/main/mods/theme_swapper.js"
    },
    {
