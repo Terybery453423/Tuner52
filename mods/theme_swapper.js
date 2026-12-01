@@ -58,88 +58,100 @@
       ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #12091c; } ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 4px; }
     `,
 "Acid Metro": `
-  /* Base Modal / Floating UI */
-  #r52_modal_content, #r52_mods_ui, .optbox, .oBody, #opts {
-    background: #000000 !important;
-    color: #ffffff !important;
-    font-family: "Arial Black", Impact, sans-serif !important;
-    text-transform: uppercase !important;
-  }
-
-  /* Massive Headers */
-  #r52_modal h2, #r52_detail_modal h2, .oHead h2, h1, h2 {
-    font-family: "Arial Black", Impact, sans-serif !important;
-    font-weight: 900 !important;
-    font-size: 2.5rem !important;
-    line-height: 0.85 !important;
-    color: #ccff00 !important;
-    letter-spacing: -0.05em !important;
-    text-shadow: none !important;
-    margin: 0 0 10px 0 !important;
-  }
-
-  /* The Mod Cards (Floating UI & Native UI) */
-  #r52_modal_content > div, 
-  #r52_mods_ui .sRow, 
-  .sRow.ty-tog {
+  /* --- HUB CUSTOM UI (Floating Cards) --- */
+  #r52_modal_content > div, .r52-card {
     background: #ccff00 !important;
     color: #000000 !important;
     border: 4px solid #000000 !important;
     border-radius: 0px !important;
     padding: 10px !important;
     margin: 8px 0 !important;
-    transform: rotate(-1deg) !important;
+    transform: rotate(-1deg) !important; /* Keep rotation ONLY on our custom cards */
     box-shadow: 6px 6px 0px #ff00ff !important;
   }
-
-  /* Alternate Colors for 3-column pattern */
-  #r52_modal_content > div:nth-child(3n+2), 
-  #r52_mods_ui .sRow:nth-child(3n+2) {
+  
+  #r52_modal_content > div:nth-child(3n+2) {
     background: #ff00ff !important;
     transform: rotate(0.8deg) !important;
     box-shadow: -6px 6px 0px #ccff00 !important;
   }
-  #r52_modal_content > div:nth-child(3n), 
-  #r52_mods_ui .sRow:nth-child(3n) {
+  #r52_modal_content > div:nth-child(3n) {
     background: #ffff00 !important;
     transform: rotate(-0.5deg) !important;
     box-shadow: 6px -6px 0px #ff00ff !important;
   }
 
-  /* Force Text inside Cards to be Black */
-  #r52_modal_content > div *, 
-  #r52_mods_ui .sRow *, 
-  .sRow.ty-tog * {
+  #r52_modal_content > div * {
     color: #000000 !important;
-    font-family: "Arial Black", Impact, sans-serif !important;
-    text-shadow: none !important;
   }
 
-  /* Brutalist Buttons */
-  #r52_modal_content button, 
-  #r52_mods_ui button, 
-  .btn {
+  /* --- NATIVE GAME SETTINGS UI --- */
+  /* Keep it flat and brutal, but DON'T rotate or add shadows so we don't break the layout */
+  .optbox, .oBody, #opts, .sRow {
     background: #000000 !important;
-    color: #ffffff !important;
-    border: 4px solid #000000 !important;
     border-radius: 0px !important;
-    padding: 12px 20px !important;
+    box-shadow: none !important;
+    transform: none !important; /* Fix for the exit button getting pushed off */
+  }
+
+  .sRow {
+    border-bottom: 4px solid #ccff00 !important;
+  }
+
+  .sRow b, .sRow span, .sTxt {
+    color: #ffffff !important;
     font-family: "Arial Black", Impact, sans-serif !important;
     text-transform: uppercase !important;
-    font-size: 1.2rem !important;
-    cursor: pointer !important;
-    box-shadow: none !important;
   }
 
-  /* Hover Inverts the Button */
-  #r52_modal_content button:hover, 
-  #r52_mods_ui button:hover, 
-  .btn:hover {
-    background: #ffffff !important;
+  /* --- HEADERS (Keep Exit Button Safe) --- */
+  .oHead {
+    background: #ff00ff !important;
+    border-bottom: 4px solid #000000 !important;
+    padding: 10px !important; /* Ensure space around header */
+  }
+  
+  .oHead h2, .oHead .oCrumb {
+    color: #000000 !important;
+    font-family: "Arial Black", Impact, sans-serif !important;
+    text-transform: uppercase !important;
+  }
+
+  /* --- BUTTONS (Fix the invisible text) --- */
+  button, .btn, .mi {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 4px solid #ccff00 !important;
+    border-radius: 0px !important;
+    font-family: "Arial Black", Impact, sans-serif !important;
+    text-transform: uppercase !important;
+    padding: 10px 15px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Force ALL text inside a button to be white so it doesn't hide */
+  button *, .btn *, .mi * {
+    color: #ffffff !important;
+  }
+
+  button:hover, .btn:hover, .mi:hover {
+    background: #ccff00 !important;
+    color: #000000 !important;
+  }
+  button:hover *, .btn:hover *, .mi:hover * {
     color: #000000 !important;
   }
 
-  /* Inputs & Selects */
+  /* Fix the back button specifically */
+  #oBack {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+  }
+
+  /* --- INPUTS --- */
   input[type="text"], input[type="range"], select {
     background: #ffffff !important;
     color: #000000 !important;
@@ -147,10 +159,9 @@
     border-radius: 0px !important;
     font-family: monospace !important;
     font-weight: bold !important;
-    padding: 8px !important;
   }
 
-  /* Brutalist Scrollbar */
+  /* --- SCROLLBARS --- */
   ::-webkit-scrollbar { width: 16px; }
   ::-webkit-scrollbar-track { background: #000; border-left: 4px solid #ccff00; }
   ::-webkit-scrollbar-thumb { background: #ff00ff; border: 4px solid #000; }
