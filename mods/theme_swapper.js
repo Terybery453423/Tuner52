@@ -56,7 +56,105 @@
       #r52_mods_btn, #r52_fixes_btn { color: #d8b4fe !important; border-color: #7c3aed !important; }
       #r52_mods_btn.sel, #r52_fixes_btn.sel { color: #fff !important; background-color: #7c3aed !important; box-shadow: 0 0 15px rgba(124, 58, 237, 0.8) !important; }
       ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #12091c; } ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 4px; }
-    `
+    `,
+"Acid Metro": `
+  /* Base Modal / Floating UI */
+  #r52_modal_content, #r52_mods_ui, .optbox, .oBody, #opts {
+    background: #000000 !important;
+    color: #ffffff !important;
+    font-family: "Arial Black", Impact, sans-serif !important;
+    text-transform: uppercase !important;
+  }
+
+  /* Massive Headers */
+  #r52_modal h2, #r52_detail_modal h2, .oHead h2, h1, h2 {
+    font-family: "Arial Black", Impact, sans-serif !important;
+    font-weight: 900 !important;
+    font-size: 2.5rem !important;
+    line-height: 0.85 !important;
+    color: #ccff00 !important;
+    letter-spacing: -0.05em !important;
+    text-shadow: none !important;
+    margin: 0 0 10px 0 !important;
+  }
+
+  /* The Mod Cards (Floating UI & Native UI) */
+  #r52_modal_content > div, 
+  #r52_mods_ui .sRow, 
+  .sRow.ty-tog {
+    background: #ccff00 !important;
+    color: #000000 !important;
+    border: 4px solid #000000 !important;
+    border-radius: 0px !important;
+    padding: 10px !important;
+    margin: 8px 0 !important;
+    transform: rotate(-1deg) !important;
+    box-shadow: 6px 6px 0px #ff00ff !important;
+  }
+
+  /* Alternate Colors for 3-column pattern */
+  #r52_modal_content > div:nth-child(3n+2), 
+  #r52_mods_ui .sRow:nth-child(3n+2) {
+    background: #ff00ff !important;
+    transform: rotate(0.8deg) !important;
+    box-shadow: -6px 6px 0px #ccff00 !important;
+  }
+  #r52_modal_content > div:nth-child(3n), 
+  #r52_mods_ui .sRow:nth-child(3n) {
+    background: #ffff00 !important;
+    transform: rotate(-0.5deg) !important;
+    box-shadow: 6px -6px 0px #ff00ff !important;
+  }
+
+  /* Force Text inside Cards to be Black */
+  #r52_modal_content > div *, 
+  #r52_mods_ui .sRow *, 
+  .sRow.ty-tog * {
+    color: #000000 !important;
+    font-family: "Arial Black", Impact, sans-serif !important;
+    text-shadow: none !important;
+  }
+
+  /* Brutalist Buttons */
+  #r52_modal_content button, 
+  #r52_mods_ui button, 
+  .btn {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 4px solid #000000 !important;
+    border-radius: 0px !important;
+    padding: 12px 20px !important;
+    font-family: "Arial Black", Impact, sans-serif !important;
+    text-transform: uppercase !important;
+    font-size: 1.2rem !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+
+  /* Hover Inverts the Button */
+  #r52_modal_content button:hover, 
+  #r52_mods_ui button:hover, 
+  .btn:hover {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Inputs & Selects */
+  input[type="text"], input[type="range"], select {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 4px solid #000000 !important;
+    border-radius: 0px !important;
+    font-family: monospace !important;
+    font-weight: bold !important;
+    padding: 8px !important;
+  }
+
+  /* Brutalist Scrollbar */
+  ::-webkit-scrollbar { width: 16px; }
+  ::-webkit-scrollbar-track { background: #000; border-left: 4px solid #ccff00; }
+  ::-webkit-scrollbar-thumb { background: #ff00ff; border: 4px solid #000; }
+      `
   };
 
   if (THEMES[selectedTheme]) {
