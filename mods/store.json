@@ -87,13 +87,6 @@
   ]
   },
   {
-  "id": "cockpit_customizer",
-  "name": "pkCockpit Customizer unlocker",
-  "desc": "Unlock customizability.",
-  "author": "Terybery453423",
-  "url": "https://raw.githubusercontent.com/Terybery453423/Tuner52/main/mods/cockpit_customizer.js"
-  }, 
-  {
     "id": "trippy",
     "name": "Trippy Paint",
     "desc": "Generates crazy neon patterns and uploads them directly to your profile.",
